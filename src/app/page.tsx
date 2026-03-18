@@ -2,59 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Github, Linkedin, Mail, ExternalLink, ArrowRight, Code2, Database, Server, Terminal, Layers, Sparkles, Globe, Cpu, Menu, X } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, ArrowRight, Sparkles, Menu, X } from "lucide-react";
+import { personalInfo } from "@/data/personal";
+import { techStack } from "@/data/techStack";
+import { projects } from "@/data/projects";
 
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
-];
-
-const techStack = [
-  { name: "Node.js", icon: Terminal, color: "#68a063" },
-  { name: "Express", icon: Globe, color: "#fff" },
-  { name: "Python", icon: Code2, color: "#3776ab" },
-  { name: "Django", icon: Layers, color: "#092e20" },
-  { name: "NestJS", icon: Server, color: "#e0234e" },
-  { name: "JavaScript", icon: Code2, color: "#f7df1e" },
-  { name: "TypeScript", icon: Code2, color: "#3178c6" },
-  { name: "MongoDB", icon: Database, color: "#47a248" },
-  { name: "PostgreSQL", icon: Database, color: "#336791" },
-  { name: "SQL", icon: Database, color: "#e38c00" },
-  { name: "Git", icon: Code2, color: "#f05032" },
-  { name: "Docker", icon: Cpu, color: "#2496ed" },
-];
-
-const projects = [
-  {
-    title: "RESTful API",
-    description: "Complete REST API with JWT authentication, user and product CRUD. Built with Node.js, Express and MongoDB.",
-    tech: ["Node.js", "Express", "MongoDB", "JWT"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    title: "Inventory Management System",
-    description: "Inventory management system with admin dashboard, reports and real-time statistics.",
-    tech: ["Python", "Django", "PostgreSQL", "HTML/CSS"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    title: "Microservices",
-    description: "Microservices architecture with inter-service communication, API Gateway and Docker containerization.",
-    tech: ["NestJS", "Docker", "MongoDB", "Redis"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    title: "E-commerce API",
-    description: "Online store API with payment processing, order management and real-time notifications.",
-    tech: ["Node.js", "Express", "MongoDB", "Socket.io"],
-    github: "#",
-    demo: "#",
-  },
 ];
 
 function FloatingOrb({ className }: { className?: string }) {
@@ -113,9 +70,10 @@ function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * i }}
-                className="text-zinc-400 hover:text-white transition-colors text-sm tracking-wide"
+                className="nav-link text-zinc-400 hover:text-white transition-colors text-sm tracking-wide relative group"
               >
                 {link.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-500 transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
           </div>
@@ -145,9 +103,10 @@ function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 * i }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-2xl text-zinc-400 hover:text-white transition-colors"
+                className="text-2xl text-zinc-400 hover:text-white transition-colors relative group w-fit"
               >
                 {link.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-green-500 transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
           </div>
@@ -182,10 +141,12 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-white/5 border border-white/10 text-green-400 text-xs md:text-sm mb-4 md:mb-6">
-            <Sparkles className="w-3 h-3 md:w-4 md:h-4" />
-                        Available to work
-          </span>
+          {personalInfo.available && (
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-white/5 border border-white/10 text-green-400 text-xs md:text-sm mb-4 md:mb-6">
+              <Sparkles className="w-3 h-3 md:w-4 md:h-4" />
+              Available to work
+            </span>
+          )}
         </motion.div>
         
         <motion.h1
@@ -195,10 +156,10 @@ function Hero() {
           className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6"
         >
           <span className="block bg-gradient-to-r from-white via-white to-zinc-500 bg-clip-text text-transparent">
-            Alejandro
+            {personalInfo.name.split(' ')[0]}
           </span>
           <span className="block bg-gradient-to-r from-green-400 to-emerald-600 bg-clip-text text-transparent">
-            Ramirez
+            {personalInfo.name.split(' ')[1]}
           </span>
         </motion.h1>
         
@@ -208,7 +169,7 @@ function Hero() {
           transition={{ delay: 0.4, duration: 0.8 }}
           className="text-lg md:text-2xl text-zinc-400 mb-6 md:mb-8 font-light"
         >
-                    Backend Developer
+          {personalInfo.title}
         </motion.p>
         
         <motion.p
@@ -217,8 +178,7 @@ function Hero() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-sm md:text-lg text-zinc-500 max-w-lg mx-auto mb-8 md:mb-12 px-2"
         >
-          I build robust, scalable, and high-performance applications.
-          Specialized in modern APIs and system architecture.
+          {personalInfo.tagline}
         </motion.p>
         
         <motion.div
@@ -260,6 +220,28 @@ function Hero() {
         >
           <motion.div className="w-1 h-2 md:h-2.5 bg-zinc-500 rounded-full" />
         </motion.div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 50 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1, duration: 0.8 }}
+        className="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 w-80"
+      >
+        <div className="bg-zinc-900/80 backdrop-blur-sm border border-white/10 rounded-xl p-4 font-mono text-sm">
+          <div className="flex gap-2 mb-3">
+            <div className="w-3 h-3 rounded-full bg-red-500/80" />
+            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+            <div className="w-3 h-3 rounded-full bg-green-500/80" />
+          </div>
+          <div className="text-zinc-400 space-y-1">
+            <p><span className="text-purple-400">const</span> <span className="text-blue-400">developer</span> = {"{"}</p>
+            <p className="pl-4"><span className="text-green-400">name</span>: <span className="text-yellow-300">"{personalInfo.name}"</span>,</p>
+            <p className="pl-4"><span className="text-green-400">role</span>: <span className="text-yellow-300">"{personalInfo.title}"</span>,</p>
+            <p className="pl-4"><span className="text-green-400">available</span>: <span className="text-orange-400">{personalInfo.available ? "true" : "false"}</span>,</p>
+            <p>{"}"}</p>
+          </div>
+        </div>
       </motion.div>
     </section>
   );
@@ -312,10 +294,7 @@ function About() {
             >
               <h3 className="text-white font-mono mb-3 md:mb-4 text-sm md:text-base">Experience</h3>
               <ul className="space-y-2 md:space-y-3">
-                {[
-                  "Backend Developer - [Company]",
-                  "Full Stack Developer - [Company]",
-                ].map((exp, i) => (
+                {personalInfo.experience.map((exp, i) => (
                   <li key={i} className="flex items-start gap-2 md:gap-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5 md:mt-2 flex-shrink-0" />
                     <span className="text-xs md:text-sm">{exp}</span>
@@ -333,10 +312,12 @@ function About() {
             >
               <h3 className="text-white font-mono mb-3 md:mb-4 text-sm md:text-base">Education</h3>
               <ul className="space-y-2 md:space-y-3">
-                <li className="flex items-start gap-2 md:gap-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 md:mt-2 flex-shrink-0" />
-                  <span className="text-xs md:text-sm">Backend Course - Lexpin</span>
-                </li>
+                {personalInfo.education.map((edu, i) => (
+                  <li key={i} className="flex items-start gap-2 md:gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 md:mt-2 flex-shrink-0" />
+                    <span className="text-xs md:text-sm">{edu}</span>
+                  </li>
+                ))}
               </ul>
             </motion.div>
           </div>
@@ -517,9 +498,9 @@ function Contact() {
           className="flex justify-center gap-4 md:gap-6 mb-8 md:mb-12"
         >
           {[
-            { icon: Github, href: "https://github.com", label: "GitHub" },
-            { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-            { icon: Mail, href: "mailto:alejandro@example.com", label: "Email" },
+            { icon: Github, href: personalInfo.github, label: "GitHub" },
+            { icon: Linkedin, href: personalInfo.linkedin, label: "LinkedIn" },
+            { icon: Mail, href: `mailto:${personalInfo.email}`, label: "Email" },
           ].map((social) => (
             <motion.a
               key={social.label}
@@ -537,7 +518,7 @@ function Contact() {
         </motion.div>
         
         <motion.a
-          href="mailto:alejandro@example.com"
+          href={`mailto:${personalInfo.email}`}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -558,7 +539,7 @@ function Footer() {
     <footer className="py-6 md:py-8 px-4 md:px-6 border-t border-white/5">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4">
         <p className="text-zinc-500 text-xs md:text-sm">
-          © 2024 Alejandro Ramirez
+          © {new Date().getFullYear()} {personalInfo.name}
         </p>
         <p className="text-zinc-600 text-xs md:text-sm font-mono">
           Built with <span className="text-green-500">Next.js</span>
